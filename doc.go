@@ -1,5 +1,9 @@
-// Package oauthoidcreview is a small, dependency-free Go library: Review OAuth2/OIDC implementations in code and config: PKCE, state/nonce, JWT validation, redirect URI matching, token storage and scopes. Provider-neutral; works on files only
+// Package oauthoidcreview provides a deterministic, offline static analyzer
+// for OAuth2 and OpenID Connect (OIDC) implementations across code and
+// configuration files.
 //
-// The public API is every exported identifier of this root package. Functions are pure: they do
-// no I/O, keep no global mutable state and report invalid input through returned errors.
+// It evaluates eight provider-neutral security rules (SK041-R01 through
+// SK041-R08) covering PKCE enforcement, state/nonce validation, JWT signature
+// and claim checks, redirect URI matching, token storage/logging, deprecated
+// grant types, and scope/secret hygiene.
 package oauthoidcreview

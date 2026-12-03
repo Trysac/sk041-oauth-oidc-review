@@ -1,23 +1,16 @@
-# Security notes
+# Security Model
 
-## Threat model
+## Threat Model
 
-`github.com/Trysac/sk041-oauth-oidc-review` is a pure library without I/O. The main risks are:
+`oauth-oidc-review` operates locally on source code and configuration files. It is designed to be deterministic and safe.
 
-- **Supply chain**: a compromised dependency or CI action. Mitigation: standard library only,
-  `go.sum` verification, `govulncheck` in the local gates, Dependabot weekly updates, actions
-  pinned by commit SHA, minimal workflow permissions.
-- **Leaked secrets**: tokens committed by mistake. Mitigation: `gitleaks` runs in the local gates
-  and in CI; `.env` files are git-ignored.
-- **Insecure code**: disabled TLS verification, weak crypto, command injection. Mitigation: a
-  `security` gate (gosec, high severity fails, `#nosec` ignored); fix the code instead of silencing
-  it.
-- **Untrusted input**: callers may pass hostile strings. Mitigation: validate input and return
-  explicit errors; never use `unsafe` or `os/exec` with untrusted data.
+### Defended
 
-## Publishing
+- **Arbitrary Code Execution**: The tool reads files as text and performs static analysis; it never executes the code being scanned.
+- **Network Exfiltration**: The tool contains no network clients; it performs no HTTP calls, DNS lookups, or other I/O to external systems.
+- **Resource Exhaustion**: Scanning is bounded by `MaxFileSizeBytes` (2 MiB), `MaxFilesScanned` (5,000 files), and `MaxDirectoryWalk` (depth 32).
 
-Releases are git tags served through the Go module proxy and checksum database. No registry token
-is stored in the repository.
+### Not Defended
 
-To report a vulnerability, see [SECURITY.md](../SECURITY.md).
+- **Physical Access**: The tool does not protect against an attacker with physical access to the machine where the scan is running.
+- **Malicious Inputs**: Files specifically crafted to bypass static analysis patterns (e.g., heavily obfuscated code) may produce false negatives.
