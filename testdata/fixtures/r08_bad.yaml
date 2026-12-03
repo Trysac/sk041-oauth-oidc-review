@@ -1,0 +1,4 @@
+oauth:
+  client_id: billing-service
+  client_secret: "hardcoded_demo"
+  scope: "*"

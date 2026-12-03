@@ -1,30 +1,11 @@
 # Architecture
 
-## Purpose
+## Overview
 
-`github.com/Trysac/sk041-oauth-oidc-review` is a small, dependency-free Go library: Review OAuth2/OIDC implementations in code and config: PKCE, state/nonce, JWT validation, redirect URI matching, token storage and scopes. Provider-neutral; works on files only
+`oauth-oidc-review` is structured as a deterministic, zero-dependency Go library (`package oauthoidcreview`) with a thin CLI entrypoint (`cmd/oauth-oidc-review/main.go`) and portable POSIX shell skills (`skill/oauth-oidc-review` for Lite and `pro/oauth-oidc-review` for Pro).
 
-## Shape
+## Components
 
-```text
-caller code --> package oauthoidcreview (repository root)
-                    |
-                    +-- pure functions, no I/O, no global mutable state
-                    +-- internal/ (optional private helpers)
-```
-
-- **Public API**: every exported identifier of the root package. Unexported identifiers and
-  `internal/` packages may change without a major version.
-- **Errors**: invalid input returns an error; exported sentinel errors (such as `ErrBlank`) let
-  callers branch with `errors.Is`. The library never panics on input, prints or exits.
-- **Side effects**: none. If a feature needs I/O, accept an interface (`io.Reader` or a small
-  custom one) instead of opening resources, and record the choice in an ADR.
-
-## Quality contract
-
-`scripts/check` is the single definition of the gates; `fabrica.json` tells the factory and CI
-how to run it. See [TESTING.md](TESTING.md).
-
-## Decisions
-
-Architecture decisions are recorded in [decisions/](decisions/) as numbered ADRs.
+1. **Scanner Engine (`oauthoidcreview.go`)**: Enforces input bounds (`MaxFileSizeBytes`, `MaxFilesScanned`, `MaxDirectoryWalk`), infers or filters by architectural role (`client`, `api`, `provider`, `auto`), and evaluates `SK041-R01` through `SK041-R08`.
+2. **Formatter (`FormatReport`)**: Produces byte-identical JSON or Markdown reports with stable sorting by `(File, Line, RuleID)`.
+3. **CLI Runner (`RunCLI`)**: Parses `check <path> [--role ...] [--format ...]` and maps results to exit codes `0`, `1`, and `2`.

@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add provider-neutral OAuth2/OIDC static analyzer library, `oauth-oidc-review` CLI (`SK041-R01`..`SK041-R08`), documentation, Lite skill, and Pro skill pack.
 - Initial project structure from the factory utility template.
