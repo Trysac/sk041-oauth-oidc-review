@@ -1,6 +1,8 @@
 ---
 name: oauth-oidc-review
 description: "Review OAuth2/OIDC implementations in code and config: PKCE, state/nonce, JWT validation, redirect URI matching, token storage and scopes. Provider-neutral; works on files only."
+metadata:
+  version: "1.0.0"
 ---
 
 # OAuth2 / OIDC Security Review (Lite Skill)
@@ -11,6 +13,14 @@ Activate this skill when the user asks to:
 - Review an OAuth2 or OpenID Connect (OIDC) login flow or callback handler.
 - Audit JWT verification logic (`jwt.verify`, `jwt.decode`, `id_token`, `alg`, `iss`, `aud`, `exp`).
 - Inspect `redirect_uri`, `code_verifier`, `localStorage` token storage, or OAuth client configuration files.
+
+## When NOT to use
+
+- Configuring an identity provider tenant (Entra, Okta, Keycloak): the skill reviews your code and config, not the provider console.
+- Webhook signature verification: use webhook-payment-idempotency-review.
+- Tenant isolation in authorization decisions: use multitenant-saas-isolation-review.
+- Secrets in infrastructure files: use iac-secrets-review.
+- Penetration testing of a live login flow: the review is file-only and sends no requests.
 
 ## Agent Review Flow
 
